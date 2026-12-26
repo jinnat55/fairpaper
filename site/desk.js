@@ -57,7 +57,7 @@ export function createDesk(canvas) {
     const w = canvas.clientWidth, h = canvas.clientHeight;
     renderer.setSize(w, h, false); camera.aspect = w / h;
     const tan = Math.tan(THREE.MathUtils.degToRad(16));
-    const dist = Math.max((cols * 1.8 + 1) / 2 / (tan * camera.aspect), (rows * 2.6 + 1.2) / 2 / tan);
+    const dist = 1.14 * Math.max((cols * 1.8 + 1) / 2 / (tan * camera.aspect), (rows * 2.6 + 1.2) / 2 / tan);
     camera.position.set(0, dist * 0.86, dist * 0.6); camera.lookAt(0, 0.3, 0);
     camera.updateProjectionMatrix(); draw(0);
   }
