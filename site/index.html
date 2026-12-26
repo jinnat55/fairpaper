@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FairPaper: find the broken question before the exam</title>
+<meta name="description" content="Checks a multiple-choice paper for wrong keys, two or no correct answers, and translations that change the answer.">
+<link rel="stylesheet" href="./style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%2300875a'/><path d='M4 8l3 3 5-6' stroke='%23ffd23f' stroke-width='2.5' fill='none'/></svg>">
+</head>
+<body>
+<header><span class="brand">Fair<b>Paper</b></span><span class="tag">AI + Education</span></header>
+<section class="hero">
+  <h1>Find the broken question <em>before</em> the exam.</h1>
+  <p>AI sits your paper blind, several times. Plain code compares what it chose with your answer key.</p>
+</section>
+<div class="stage"><canvas id="desk" role="img" aria-label="Question sheets; problem questions rise and are circled in red"></canvas></div>
+<p id="status" class="status" role="status"></p>
+<main>
+  <div class="actions"><button id="recorded" type="button">See a real recorded run</button></div>
+  <form id="form" class="card">
+    <h2>Check your own paper</h2>
+    <p class="hint">One blank line between questions. Options A) B) C), then <code>Answer: B</code>.</p>
+    <div class="two">
+      <label>Question paper<textarea id="paper" rows="14" spellcheck="false"></textarea></label>
+      <label>Second language version (optional)<textarea id="other" rows="14" spellcheck="false" placeholder="Same questions, same order"></textarea></label>
+    </div>
+    <label class="key">Your Gemini API key <input id="key" type="password" autocomplete="off" placeholder="Stays in this tab, sent only to Google"></label>
+    <button id="run">Check this paper</button>
+    <p class="hint">Don't paste a secret exam into a free AI tier: the provider may use what you send.</p>
+  </form>
+  <section id="results" aria-live="polite"></section>
+  <p class="limits">The AI can be wrong. A flag means "read this again", and "no problem found" is not a guarantee. A person decides.</p>
+</main>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
